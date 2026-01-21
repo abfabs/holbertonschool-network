@@ -1,4 +1,3 @@
 #!/usr/bin/env bash
-# Displays listening TCP and UDP ports with PID and program name
-
-netstat -tulpn
+#Bash script that displays listening port and PID and name of the program
+netstat -lp
