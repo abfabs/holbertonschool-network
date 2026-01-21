@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Listens on port 98 on localhost and prints received input
+
+nc -l 127.0.0.1 98
