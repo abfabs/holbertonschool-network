@@ -1,0 +1,149 @@
+Introduction
+
+When a user types https://www.google.com into a browser and presses Enter, a complex chain of events occurs behind the scenes. This process involves multiple layers of the web stack, from DNS resolution and network protocols to servers, security, and databases. Understanding this workflow is essential for any software engineer, especially in backend, networking, or SRE roles.
+
+1. DNS request
+
+The browser first needs to find the IP address associated with www.google.com.
+
+The browser checks its local DNS cache.
+
+If not found, it queries the operating system DNS cache.
+
+If still not found, the request is sent to a DNS resolver (usually provided by the ISP).
+
+The resolver queries:
+
+a Root DNS server
+
+a TLD server (.com)
+
+Google’s authoritative DNS server
+
+The authoritative server responds with the IP address of www.google.com.
+
+The browser now knows which server to contact.
+
+2. TCP/IP connection
+
+With the IP address known, the browser establishes a connection using TCP/IP.
+
+The browser initiates a TCP three-way handshake:
+
+SYN (synchronize)
+
+SYN-ACK (acknowledge)
+
+ACK
+
+This creates a reliable connection between the client and the server.
+
+TCP ensures ordered, reliable delivery of packets across the network.
+
+3. Firewall
+
+Before traffic reaches Google’s infrastructure, it passes through firewalls.
+
+Firewalls:
+
+filter incoming and outgoing traffic
+
+block malicious requests
+
+enforce security rules based on IPs, ports, and protocols
+
+If the request violates any firewall rule, it is dropped.
+
+4. HTTPS / SSL (TLS handshake)
+
+Because the URL uses HTTPS, the browser establishes a secure connection.
+
+Steps include:
+
+The browser requests the server’s SSL/TLS certificate.
+
+The server sends its certificate.
+
+The browser verifies the certificate using a trusted Certificate Authority (CA).
+
+Encryption keys are exchanged.
+
+A secure, encrypted channel is established.
+
+This ensures confidentiality, integrity, and authenticity of the data.
+
+5. Load balancer
+
+Google uses load balancers to distribute traffic.
+
+The load balancer:
+
+receives the incoming HTTPS request
+
+selects an available backend server
+
+distributes traffic evenly to avoid overload
+
+improves availability and fault tolerance
+
+This prevents a single server from becoming a bottleneck.
+
+6. Web server
+
+The request is forwarded to a web server (such as Nginx or Apache).
+
+The web server:
+
+handles HTTP requests
+
+serves static content (HTML, CSS, JS, images)
+
+forwards dynamic requests to the application server
+
+7. Application server
+
+The application server executes business logic.
+
+It:
+
+processes the request
+
+runs backend code
+
+handles authentication, routing, and logic
+
+communicates with databases or other services
+
+The application server prepares the response data.
+
+8. Database
+
+If data is needed (user data, search indexes, preferences), the application server queries a database.
+
+The database:
+
+stores persistent data
+
+retrieves or updates records
+
+returns results to the application server
+
+9. Response back to the browser
+
+The application server sends the response to the web server.
+
+The web server sends it back through the load balancer.
+
+Data travels back over the encrypted HTTPS connection.
+
+The browser receives the response.
+
+The browser parses HTML, builds the DOM, loads CSS/JS, and renders the page.
+
+The Google homepage is displayed to the user.
+
+Conclusion
+
+Typing a URL into a browser triggers a multi-layered process involving DNS resolution, network protocols, security mechanisms, servers, and databases. Each component plays a crucial role in delivering fast, secure, and reliable web experiences.
+
+Understanding this flow demonstrates a strong grasp of how the internet and web infrastructure operate.

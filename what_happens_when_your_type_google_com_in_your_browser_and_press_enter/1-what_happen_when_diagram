@@ -1,0 +1,148 @@
+Nodes (boxes)
+
+Use these exact box titles (keep them short like this):
+
+User Browser
+
+DNS Resolver
+
+Authoritative DNS (google.com)
+
+Server IP: 142.x.x.x (Port 443)
+(Use “Google Server IP” if you don’t want to show an IP. The requirement is “server IP on appropriate port”, so show :443.)
+
+Firewall
+
+Load Balancer
+
+Web Server (Nginx/Apache)
+
+Application Server
+
+Database
+
+Arrows (flow)
+
+Connect with arrows in this order:
+
+User Browser → DNS Resolver → Authoritative DNS → User Browser → Server IP:443 → Firewall → Load Balancer → Web Server → Application Server → Database → Application Server → Web Server → User Browser
+
+Required annotations (the rubric items)
+
+Add these labels next to the right arrow/box:
+
+DNS resolution
+
+Label the arrows:
+
+User Browser → DNS Resolver as “DNS query: www.google.com”
+
+DNS Resolver → Authoritative DNS as “Recursive lookup”
+
+Authoritative DNS → DNS Resolver as “A/AAAA record returned”
+
+DNS Resolver → User Browser as “IP address returned”
+
+Request hitting server IP on appropriate port
+
+On the arrow: User Browser → Server IP:443
+
+label: “TCP connect to IP:443 (HTTPS)”
+
+Traffic encrypted
+
+Next to the same arrow (or right after it):
+
+label: “TLS handshake → encrypted HTTPS traffic”
+
+You can also add a small lock icon 🔒 near that arrow.
+
+Traffic goes through a firewall
+
+Put Firewall between “Server IP:443” and “Load Balancer”
+
+Label that arrow: “Allow/Block rules (ports, IPs, rate limits)”
+
+Distributed via a load balancer
+
+From Load Balancer to Web Server
+
+label: “Distributes requests across servers”
+
+(Even though this project says “one server” earlier, this blog diagram expects a load balancer, so show it.)
+
+Web server answers by serving a web page
+
+On Web Server box:
+
+bullet: “Serves static content (HTML/CSS/JS)”
+
+arrow label to browser (return path): “HTTP response (HTML)”
+
+Application server generates the web page
+
+On Application Server box:
+
+bullet: “Runs business logic, builds dynamic HTML/JSON”
+
+App server requests data from database
+
+Arrow: Application Server → Database
+
+label: “SQL query (read/write)”
+
+Arrow back: Database → Application Server
+
+label: “Query results”
+
+
+User Browser
+   |
+   | (1) DNS query: www.google.com
+   v
+DNS Resolver
+   |
+   | (2) Recursive lookup
+   v
+Authoritative DNS (google.com)
+   |
+   | (3) A/AAAA record returned (IP)
+   v
+DNS Resolver  ---> returns IP ---> User Browser
+                                  |
+                                  | (4) TCP connect to Server IP:443 (HTTPS)
+                                  |     TLS handshake -> encrypted traffic 🔒
+                                  v
+                         Server IP : 443 (Google edge)
+                                  |
+                                  | (5) passes through Firewall
+                                  v
+                               Firewall
+                                  |
+                                  | (6) request distributed
+                                  v
+                             Load Balancer
+                                  |
+                                  v
+                          Web Server (Nginx)
+                           - serves static files
+                           - forwards dynamic requests
+                                  |
+                                  v
+                          Application Server
+                           - runs logic, generates page
+                                  |
+                                  | (7) SQL query
+                                  v
+                               Database
+                                  |
+                                  | results
+                                  v
+                          Application Server
+                                  |
+                                  v
+                          Web Server (Nginx)
+                                  |
+                                  | (8) HTTPS response (encrypted) 🔒
+                                  v
+                             User Browser
